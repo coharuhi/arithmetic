@@ -1,0 +1,23 @@
+# Lean and editors
+.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ir
+*.trace
+.DS_Store
+# Reproducible TeX outputs
+/papers/**/*.aux
+/papers/**/*.out
+/papers/**/*.pdf
+/papers/**/*.log
+/papers/**/*.synctex.gz
+/papers/**/*.fls
+/papers/**/*.fdb_latexmk
+
+# Generated documentation and transcripts
+/site/
+/lean/verification.log
+__pycache__/
+!papers/adjacent-collapse/Adjacent-collapse.pdf
