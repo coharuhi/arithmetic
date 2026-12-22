@@ -2,11 +2,11 @@
 
 [Open the generated HTML](https://coharuhi.github.io/arithmetic/) · [Download for offline use](https://raw.githubusercontent.com/coharuhi/arithmetic/docs/index.html)
 
-Generated from [86132816b7](https://github.com/coharuhi/arithmetic/tree/86132816b7d08be884da2933f642502cf56ac157) after verification.
+Generated from [0f4ef90029](https://github.com/coharuhi/arithmetic/tree/0f4ef900297d36199df0b3bd1148e5818d49af3e) after verification.
 
 ## Adjacent collapse for bounded induction
 
-### [adjacentCollapse](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L12-L21)
+### [adjacentCollapse](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L12-L21)
 
 ```lean
 theorem adjacentCollapse (r : Nat) (positive : 0 < r)
@@ -14,7 +14,7 @@ theorem adjacentCollapse (r : Nat) (positive : 0 < r)
     ∀ (M : Type) [Ar M], PrenexInduction M r ↔ BoundedInduction M
 ```
 
-**Definitions**  [`Ar`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Language.lean#L8-L17) · [`PrenexInduction`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Schemes.lean#L9-L12) · [`BoundedInduction`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L154-L155)
+**Definitions**  [`Ar`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Language.lean#L8-L17) · [`PrenexInduction`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Schemes.lean#L9-L12) · [`BoundedInduction`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L154-L155)
 
 <details><summary>Proof</summary>
 
@@ -45,7 +45,7 @@ theorem adjacentCollapse (r : Nat) (positive : 0 < r)
 
 </details>
 
-### [firstLevel](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L23-L28)
+### [firstLevel](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L23-L28)
 
 ```lean
 theorem firstLevel
@@ -53,7 +53,7 @@ theorem firstLevel
     ∀ (M : Type) [Ar M], PrenexInduction M 1 ↔ BoundedInduction M
 ```
 
-**Definitions**  [`Ar`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Language.lean#L8-L17) · [`PrenexInduction`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Schemes.lean#L9-L12) · [`BoundedInduction`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L154-L155)
+**Definitions**  [`Ar`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Language.lean#L8-L17) · [`PrenexInduction`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Schemes.lean#L9-L12) · [`BoundedInduction`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L154-L155)
 
 <details><summary>Proof</summary>
 
@@ -77,7 +77,7 @@ theorem firstLevel
 
 </details>
 
-### [collapseAt](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L30-L38)
+### [collapseAt](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L30-L38)
 
 ```lean
 theorem collapseAt {s : Nat} {D V : Type} [Ar D]
@@ -85,7 +85,7 @@ theorem collapseAt {s : Nat} {D V : Type} [Ar D]
     ∃ ψ : Form V, Prenex (s+4) ψ ∧ ∀ x : V → D, φ.sat x ↔ ψ.sat x
 ```
 
-**Definitions**  [`Ar`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Language.lean#L8-L17) · [`EntailsNext`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L181-L181) · [`IE`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Language.lean#L202-L202) · [`Form`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L15-L22) · [`bounded`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L42-L48) · [`Prenex`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L46-L51) · [`sat`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L32-L40)
+**Definitions**  [`Ar`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Language.lean#L8-L17) · [`EntailsNext`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L181-L181) · [`IE`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Language.lean#L202-L202) · [`Form`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L15-L22) · [`bounded`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L42-L48) · [`Prenex`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L46-L51) · [`sat`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L32-L40)
 
 <details><summary>Proof</summary>
 
@@ -113,14 +113,14 @@ theorem collapseAt {s : Nat} {D V : Type} [Ar D]
 
 </details>
 
-### [cutoff](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L40-L66)
+### [cutoff](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L40-L66)
 
 ```lean
 theorem cutoff (h : FiniteBasisExists) :
     ∃ n, ∀ (M : Type) [Ar M], Fragment M (n+1) → BoundedInduction M
 ```
 
-**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`Ar`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Language.lean#L8-L17) · [`Fragment`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L152-L153) · [`BoundedInduction`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L154-L155)
+**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`Ar`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Language.lean#L8-L17) · [`Fragment`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L152-L153) · [`BoundedInduction`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L154-L155)
 
 <details><summary>Proof</summary>
 
@@ -166,13 +166,13 @@ FiniteBasis.BA.FO.FiniteBasisExists →
 
 </details>
 
-### [finiteNext](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L68-L71)
+### [finiteNext](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L68-L71)
 
 ```lean
 theorem finiteNext (h : FiniteBasisExists) : ∃ n, EntailsNext (n+1)
 ```
 
-**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`EntailsNext`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Syntax.lean#L181-L181)
+**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`EntailsNext`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Syntax.lean#L181-L181)
 
 <details><summary>Proof</summary>
 
@@ -194,13 +194,13 @@ FiniteBasis.BA.FO.FiniteBasisExists → ∃ n, FiniteBasis.BA.FO.EntailsNext (n 
 
 </details>
 
-### [wilkie](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L73-L76)
+### [wilkie](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L73-L76)
 
 ```lean
 theorem wilkie (h : FiniteBasisExists) : DescriptiveCollapse
 ```
 
-**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`DescriptiveCollapse`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L89-L93)
+**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`DescriptiveCollapse`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L89-L93)
 
 <details><summary>Proof</summary>
 
@@ -222,14 +222,14 @@ FiniteBasis.BA.FO.FiniteBasisExists → FiniteBasis.BA.FO.DescriptiveCollapse
 
 </details>
 
-### [wilkieEquality](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L78-L82)
+### [wilkieEquality](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L78-L82)
 
 ```lean
 theorem wilkieEquality (finite : FiniteBasisExists) :
     ∃ d : Nat, ∀ n : Nat, DeltaZero n = Level d n
 ```
 
-**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`DeltaZero`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Schemes.lean#L59-L60) · [`Level`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Schemes.lean#L62-L63)
+**Definitions**  [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L13-L14) · [`DeltaZero`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Schemes.lean#L59-L60) · [`Level`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Schemes.lean#L62-L63)
 
 <details><summary>Proof</summary>
 
@@ -251,14 +251,14 @@ FiniteBasis.BA.FO.FiniteBasisExists →
 
 </details>
 
-### [noncollapse](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L84-L90)
+### [noncollapse](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L84-L90)
 
 ```lean
 theorem noncollapse (strict : ∀ d : Nat, DeltaZero 1 ≠ Level d 1) :
     ¬ FiniteBasisExists
 ```
 
-**Definitions**  [`DeltaZero`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Schemes.lean#L59-L60) · [`Level`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Schemes.lean#L62-L63) · [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L13-L14)
+**Definitions**  [`DeltaZero`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Schemes.lean#L59-L60) · [`Level`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Schemes.lean#L62-L63) · [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L13-L14)
 
 <details><summary>Proof</summary>
 
@@ -282,13 +282,13 @@ theorem noncollapse (strict : ∀ d : Nat, DeltaZero 1 ≠ Level d 1) :
 
 </details>
 
-### [wilkieContrapositive](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Statements.lean#L92-L94)
+### [wilkieContrapositive](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Statements.lean#L92-L94)
 
 ```lean
 theorem wilkieContrapositive (h : ¬ DescriptiveCollapse) : ¬ FiniteBasisExists
 ```
 
-**Definitions**  [`DescriptiveCollapse`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L89-L93) · [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/86132816b7d08be884da2933f642502cf56ac157/lean/FiniteBasis/Wilkie.lean#L13-L14)
+**Definitions**  [`DescriptiveCollapse`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L89-L93) · [`FiniteBasisExists`](https://github.com/coharuhi/arithmetic/blob/0f4ef900297d36199df0b3bd1148e5818d49af3e/lean/FiniteBasis/Wilkie.lean#L13-L14)
 
 <details><summary>Proof</summary>
 
