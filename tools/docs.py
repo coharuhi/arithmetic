@@ -112,10 +112,15 @@ def generate():
         raise ValueError("The audit does not match the current build")
     cards, nav = defaultdict(list), defaultdict(list)
     md = ["# Arithmetic · Lean reference", "",
-          "[Open the generated HTML](https://raw.githack.com/coharuhi/arithmetic/docs/index.html) · "
+          "[Open the generated HTML](https://coharuhi.github.io/arithmetic/) · "
           "[Download for offline use](https://raw.githubusercontent.com/coharuhi/arithmetic/docs/index.html)", "",
           f"Generated from [{REV[:10]}]({REPO}/tree/{REV}) after verification.", ""]
     url = f"{REPO}/blob/{REV}/lean/"
+
+    def source_link(name):
+        module, _, _, _, pos, _ = decls[name]
+        return f"{url}{modules[module][1]}#L{pos[0]+1}-L{pos[2]+1}"
+
     for name, (module, src, start, end, pos, uses) in decls.items():
         title, path = modules[module]
         batch = path.name == "Statements.lean"
@@ -125,7 +130,7 @@ def generate():
         description = f'<p>{escape(doc[1].strip())}</p>' if doc else ""
         if doc:
             start += doc.end()
-        target = f"{url}{path}#L{pos[0]+1}-L{pos[2]+1}"
+        target = source_link(name)
         info = environment[name]
         split = signature_end(src, start, end) if info["theorem"] else end
         if batch and (not info["theorem"] or split == end):
@@ -155,6 +160,17 @@ def generate():
             if len(cards[module]) == 1:
                 md.extend([f"## {title}", ""])
             md.extend([f"### [{simple}]({target})", "", "```lean", src[start:split].strip(), "```", ""])
+            # A GitHub-native view of the same proof, useful without JavaScript.
+            names = dict.fromkeys(dep for left, right, dep in uses
+                                  if right <= split and dep in decls and dep != name)
+            links = [f"[`{dep.split('.')[-1]}`]({source_link(dep)})" for dep in names]
+            if links:
+                md.extend(["**Definitions**  " + " · ".join(links), ""])
+            md.extend(["<details><summary>Proof</summary>", "", "```lean",
+                       src[split:end].strip(), "```", "", "</details>", "",
+                       "<details><summary>Lean type and axioms</summary>", "",
+                       "```lean", info["type"].strip(), "```", "",
+                       f"**Axioms**  `{audits[name]}`", "", "</details>", ""])
     sidebar, sections = [], []
     ordered = sorted(modules, key=lambda m: (modules[m][1].name != "Statements.lean", m))
     for module in ordered:

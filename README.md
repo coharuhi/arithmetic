@@ -4,7 +4,7 @@
 
 Research on weak arithmetic, with Lean proofs and working papers.
 
-**[Browse the Lean proofs](https://raw.githack.com/coharuhi/arithmetic/docs/index.html)** · [Generated statement index](https://github.com/coharuhi/arithmetic/tree/docs) · [Verification runs](https://github.com/coharuhi/arithmetic/actions/workflows/lean.yml)
+**[Browse the Lean proofs](https://coharuhi.github.io/arithmetic/)** · [Browse on GitHub](https://github.com/coharuhi/arithmetic/tree/docs) · [Verification runs](https://github.com/coharuhi/arithmetic/actions/workflows/lean.yml)
 
 Follow a linked name in a statement to its definition. Open **Proof** for the Lean argument, **Lean type** for the elaborated type, or **Axioms** for the dependencies of an audited theorem. The source links point to the exact commit used to generate the page. Press `/` to search.
 
@@ -18,8 +18,8 @@ Follow a linked name in a statement to its definition. Open **Proof** for the Le
 
 All nine results and corollaries are in **[one Lean file](lean/FiniteBasis/Statements.lean)**. Start with these two.
 
-- **[Adjacent collapse](https://raw.githack.com/coharuhi/arithmetic/docs/index.html#FiniteBasis.BA.FO.adjacentCollapse).** For $r > 0$, if every model of $IE_r$ satisfies $IE_{r+1}$, the models of $IE_r$ are exactly the models of $I\Delta_0$. This includes the case $r=1$.
-- **[Wilkie’s implication](https://raw.githack.com/coharuhi/arithmetic/docs/index.html#FiniteBasis.BA.FO.wilkieEquality).** If a finite list of first-order sentences axiomatizes $I\Delta_0$ over the arithmetic base, one level $d$ works for all finite arities. That is, $\Delta_0(\mathbb N^n)=E_d(\mathbb N^n)$ for every $n$.
+- **[Adjacent collapse](https://coharuhi.github.io/arithmetic/#FiniteBasis.BA.FO.adjacentCollapse).** For $r > 0$, if every model of $IE_r$ satisfies $IE_{r+1}$, the models of $IE_r$ are exactly the models of $I\Delta_0$. This includes the case $r=1$.
+- **[Wilkie’s implication](https://coharuhi.github.io/arithmetic/#FiniteBasis.BA.FO.wilkieEquality).** If a finite list of first-order sentences axiomatizes $I\Delta_0$ over the arithmetic base, one level $d$ works for all finite arities. That is, $\Delta_0(\mathbb N^n)=E_d(\mathbb N^n)$ for every $n$.
 
 The first result uses semantic entailment. The second uses the arithmetic characterization of linear-time hierarchy collapse. First-order completeness and the machine characterization are external to this development. Section 7 of the paper gives the precise scope. **Whether a finite basis exists remains open in this work.**
 
@@ -34,7 +34,7 @@ python3 tools/docs.py
 python3 tools/check_docs.py
 ```
 
-Open `site/index.html` locally. The [workflow](.github/workflows/lean.yml) checks the proofs on pushes and pull requests. After a successful build of `main`, it updates the [docs branch](https://github.com/coharuhi/arithmetic/tree/docs). The HTML link uses a cached preview of that branch. A [standalone copy](https://raw.githubusercontent.com/coharuhi/arithmetic/docs/index.html) is available for offline review.
+Open `site/index.html` locally. The [workflow](.github/workflows/lean.yml) checks the proofs on pushes and pull requests. After a successful build of `main`, it publishes the [proof browser](https://coharuhi.github.io/arithmetic/) on GitHub Pages. The [docs branch](https://github.com/coharuhi/arithmetic/tree/docs) provides the same main statements with expandable proofs and links to the definitions on GitHub. A [standalone copy](https://raw.githubusercontent.com/coharuhi/arithmetic/docs/index.html) is available for offline review.
 
 ## Adding a batch
 

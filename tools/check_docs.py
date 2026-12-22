@@ -72,3 +72,13 @@ for theorem in ["adjacentCollapse", "wilkieEquality"]:
     if not {"Proof", "Lean type", "Axioms"} <= index.summaries[prefix + "FO." + theorem]:
         raise SystemExit(f"Incomplete proof display for {theorem}")
 print(f"Verified {len(index.links)} internal links and the main definition paths.")
+
+# The GitHub-native fallback must work even when Pages is unavailable.
+root = Path(__file__).resolve().parents[1]
+markdown = (root / "site/README.md").read_text()
+if not markdown.count("### [") == markdown.count("<summary>Proof</summary>") == markdown.count("<summary>Lean type and axioms</summary>") > 0:
+    raise SystemExit("Missing statements, proofs or checked types in the GitHub index")
+for name in ["PrenexInduction", "BoundedInduction", "FiniteBasisExists", "DeltaZero", "Level"]:
+    if f"[`{name}`](https://github.com/coharuhi/arithmetic/blob/" not in markdown:
+        raise SystemExit(f"Missing GitHub definition link to {name}")
+print("Verified GitHub fallback proof panels and definition links.")

@@ -1,6 +1,6 @@
 # FiniteBasis
 
-Lean 4.36.0 with its standard library. The main declarations are in the namespace `FiniteBasis.BA.FO`. All main results for this batch are in **[Statements.lean](FiniteBasis/Statements.lean)**. [Open the generated Lean reference](https://raw.githack.com/coharuhi/arithmetic/docs/index.html#module-FiniteBasis.Statements) to follow the definitions and inspect the compiled types. [Tests.lean](Tests.lean) independently checks the main types and includes small examples.
+Lean 4.36.0 with its standard library. The main declarations are in the namespace `FiniteBasis.BA.FO`. All main results for this batch are in **[Statements.lean](FiniteBasis/Statements.lean)**. [Open the generated Lean reference](https://coharuhi.github.io/arithmetic/#module-FiniteBasis.Statements) to follow the definitions and inspect the compiled types. [Tests.lean](Tests.lean) independently checks the main types and includes small examples.
 
 ## What Lean proves
 
@@ -55,4 +55,4 @@ The [workflow](../.github/workflows/lean.yml) saves the log as the `lean-logs` a
 
 [Docs.lean](Docs.lean) imports the project, reads each declaration’s source range from Lean and pretty-prints the elaborated type. The [generator](../tools/docs.py) combines this information with Lean’s resolved references from the build’s `.ilean` files. It extracts statements and proofs directly from the matching source files. The axiom panels come from the same run’s `#print axioms` output. Source positions refer to the commit checked by the workflow.
 
-Open [adjacentCollapse](https://raw.githack.com/coharuhi/arithmetic/docs/index.html#FiniteBasis.BA.FO.adjacentCollapse) and follow `PrenexInduction` to `Ind` to inspect induction itself. In [wilkieEquality](https://raw.githack.com/coharuhi/arithmetic/docs/index.html#FiniteBasis.BA.FO.wilkieEquality), follow `FiniteBasisExists` to `models` and `Form.sat` to inspect the interpretation of a finite basis. [The link test](../tools/check_docs.py) checks these paths on every build.
+Open [adjacentCollapse](https://coharuhi.github.io/arithmetic/#FiniteBasis.BA.FO.adjacentCollapse) and follow `PrenexInduction` to `Ind` to inspect induction itself. In [wilkieEquality](https://coharuhi.github.io/arithmetic/#FiniteBasis.BA.FO.wilkieEquality), follow `FiniteBasisExists` to `models` and `Form.sat` to inspect the interpretation of a finite basis. [The link test](../tools/check_docs.py) checks these paths on every build.
