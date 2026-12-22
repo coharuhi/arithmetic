@@ -28,7 +28,7 @@ pdfkeywords={bounded induction, linear-time hierarchy, finite axiomatizability, 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
-\setlength{\parskip}{2pt}
+\setlength{\parskip}{1.7pt}
 \setlength{\parindent}{1.2em}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
@@ -83,33 +83,29 @@ In particular, one can take an $E_{r+3}$ definition.
 \end{theorem}
 
 In particular, $IE_1=IE_2$ would already give $IE_1=\T$.
-The two conclusions of the theorem play different roles. The first
-rules out a temporary equality of induction levels. The second
-bounds the complexity of definitions, which is the step needed for
-Wilkie's question.
+Wilkie's question requires the formula bound only in $\N$.
 
 \begin{corollary}[Wilkie's conditional question]\label{wilkie}
 If $\LinH$ does not collapse, then $\T$ is not finitely axiomatizable.
 \end{corollary}
 
 \begin{proof}
-Suppose a finite set $\Gamma$ of arbitrary first-order sentences
-axiomatizes $\T$ over the base. The proofs of its members in $\T$
-use only finitely many induction instances. Putting their formulas
-in bounded prenex form and padding gives some $r\ge1$ with
-$\IE\vdash\Gamma$. Thus $\IE=\T$ and in particular
-$\IE\vdash IE_{r+1}$.
+Let a finite list $\Gamma$ of arbitrary first-order sentences
+axiomatize $\T$ over the base. By bounded prenexing, the union of the
+positive levels entails $\Gamma$. Compactness and finiteness give
+$r=n+1$ with $\IE\models\Gamma$, so $\IE\models IE_{r+1}$
+(\texttt{cutoff}, \texttt{finiteNext}).
 
-Now use the \emph{formula bound} in Theorem~\ref{main}. In the
-standard model a single $d=r+3$ works for all finite arities $n$,
-\[
-                     \Delta_0(\N^n)=E_d(\N^n).
-\]
-Here the classes consist of relations definable without parameters.
-Already the unary equality implies collapse of $\LinH$
-\cite[\S3.2, p.~21]{K}.
+Apply \texttt{collapseAt} in $\N\models\IE$. Every bounded formula
+has an $E_{r+3}$ definition there with the same free variables.
+Thus \texttt{wilkieEquality} gives $\Delta_0(\N^k)=E_d(\N^k)$
+without parameters for every arity $k$, with one $d=n+4$.
+This completes the arithmetic step checked in Lean
+(Section~\ref{sec:status}). The unary equality implies collapse
+of $\LinH$ \cite[\S3.2, p.~21]{K}.
 \end{proof}
 
+\pagebreak[3]
 \sh{Why a uniform block bound suffices}
 Bennett \cite{Bennett} identified
 $\Delta_0(\N)$ with the rudimentary predicates, and Wrathall
@@ -144,7 +140,7 @@ Boolean bound \cite[Lemmas 2--5 and Theorems 6--7]{Buss}.
 
 In response to Erfan Khaniki's question on MathOverflow \cite{Khaniki},
 Emil Je\v r\'abek identified the obstacle to transferring the original
-advice construction and suggested adapting Buss's proof
+advice construction and raised the possibility of adapting Buss's proof
 \cite{Jerabek}. The construction in \cite[Lemma 2.2, pp.~148--149]{KPT}
 can store $O(n)$ tuples of questions and witnesses. Even with
 $O(n)$ bits per tuple, the resulting bound is quadratic.
@@ -365,8 +361,8 @@ progressive and omits $n$. This contradicts $K\models IE_{r+1}$.
 
 \section{One suffix for every question}\label{sec:suffix}
 We now use Buss's choice of a shortest successful prefix
-\cite[Lemmas~3 and~4]{Buss}, following Je\v r\'abek's suggestion
-\cite{Jerabek}. The questions beyond that prefix will be the advice.
+\cite[Lemmas~3 and~4]{Buss}. The questions beyond that prefix will
+be the advice.
 
 Take the lists of Lemma~\ref{games}. For $0\le \ell<m$ let
 $s=(\bx_{\ell+1},\ldots,\bx_{m-1})$. With these questions fixed, write
@@ -511,29 +507,25 @@ are strict, or the first equality reaches $\T$.
 \end{corollary}
 
 \begin{proof}
-The finite-proof argument in Corollary~\ref{wilkie} gives
+The compactness argument in Corollary~\ref{wilkie} gives
 $(1)\Rightarrow(2)$. Theorem~\ref{main} gives $(2)\Rightarrow(3)$.
-
-For $(3)\Rightarrow(1)$ we use the result of Paris and Dimitracopoulos
-that for each $r$ there is a $\Pi_1$ sentence $\sigma_r$ with
-\[
-                    \T\vdash\sigma_r,\qquad \sigma_r\vdash\IE .
-\]
-This is the result cited in Kaye's proof of Proposition~6.3
-\cite[p.~36]{Kaye} and stated by Borrego-D\'iaz
-\cite[Result~1.3]{BD}. Both refer to Dimitracopoulos's thesis
-\cite{Dimitra}. Borrego-D\'iaz explicitly notes the finite-basis
-consequence. Indeed, when $\IE=\T$, the base together with
-$\sigma_r$ axiomatizes $\T$.
-\end{proof}
-
-\sh{An explicit finite set}
-We give a direct construction as well, to specify the induction
-instance that suffices. For each fixed $r\ge1$ the construction gives
-a finite theory $J_r$ with
+For $(3)\Rightarrow(1)$ use the finite theory $J_r$ constructed
+below from Lemma~\ref{eval}. It satisfies
 \[
                    IE_{r+1}\vdash J_r,\qquad J_r\vdash\IE .
 \]
+If $\IE=\T$, then $\T\vdash J_r$ and $J_r\vdash\T$.
+\end{proof}
+
+\sh{Prior work}
+Paris and Dimitracopoulos obtained a $\Pi_1$ sentence $\sigma_r$
+with $\T\vdash\sigma_r$ and $\sigma_r\vdash\IE$ for each $r$.
+We cite this via Kaye's proof of Proposition~6.3 \cite[p.~36]{Kaye}
+and Borrego-D\'iaz \cite[Result~1.3]{BD}. Both refer to
+Dimitracopoulos's thesis \cite{Dimitra}. Borrego-D\'iaz explicitly
+notes the finite-basis consequence.
+
+\sh{Construction of the finite theory}
 Here we do not assume adjacent equality. Let $J$ be the finite base
 with division with remainder for positive divisors. By the argument
 of Section~\ref{sec:game}, $\IE$ proves $J$.
@@ -630,12 +622,10 @@ Lemma~\ref{eval} gives induction for $\varphi$ up to $c$.
 Generalizing over the endpoint proves $J_r\vdash\IE$, as claimed.
 
 \section{Scope of the formal verification}\label{sec:status}
-The companion development uses Lean~4.36.0 \cite{Lean}. The nine
-main declarations are collected in
+The Lean~4.36.0 development \cite{Lean} collects its nine main results in
 \href{https://github.com/coharuhi/arithmetic/blob/92e27df1b6ec4d2bab6f9156ffd2bfe32f13534d/lean/FiniteBasis/Statements.lean}{\texttt{Statements.lean}}
-in the namespace \texttt{FiniteBasis.BA.FO}. The links below open
-the statements and definitions in the
-\href{https://coharuhi.github.io/arithmetic/}{generated documentation}.
+in the namespace \texttt{FiniteBasis.BA.FO}. The links below open the
+\href{https://coharuhi.github.io/arithmetic/}{proof browser}.
 
 \sh{Adjacent induction levels}
 \href{https://coharuhi.github.io/arithmetic/\#FiniteBasis.BA.FO.adjacentCollapse}{\texttt{adjacentCollapse}}
@@ -650,9 +640,10 @@ interpretation names every element of the model.
 \href{https://coharuhi.github.io/arithmetic/\#FiniteBasis.BA.FO.collapseAt}{\texttt{collapseAt}}
 gives an $E_{r+3}$ definition of a bounded formula in each fixed model
 of $\IE$ under adjacent entailment, with the same free variable type.
-The representing formula may depend on the model. The uniform
-Boolean combination of Section~\ref{sec:global} and the explicit finite
-theory of Section~\ref{sec:finite} lie outside the formalization.
+The representing formula may depend on the model. This suffices
+for Corollary~\ref{wilkie}. The stronger uniform Boolean representation
+of Section~\ref{sec:global} and the explicit finite theory of
+Section~\ref{sec:finite} lie outside the formalization.
 
 \sh{Wilkie's implication}
 \href{https://coharuhi.github.io/arithmetic/\#FiniteBasis.BA.FO.wilkieEquality}{\texttt{wilkieEquality}}
@@ -667,14 +658,12 @@ and derivability by first-order soundness and completeness are
 external to the formalization.
 
 \sh{Differences in the proofs}
-The Lean argument first works in a single model. A restricted
-ultrapower uses functions with a term bound and an $E_{r+1}$ graph.
-Bounded choice gives transfer through level $r$. Failure of finite
-offers would define the standard cut in this structure. The proof
-bounds unreduced selector sums separately for each finite diagram.
-The advice argument then provides one representation on each
-interval. A second ultraproduct with varying factors proves the
-finite-basis cutoff for arbitrary finite lists of axioms.
+Lean uses a restricted ultrapower of one model, with term-bounded
+functions having $E_{r+1}$ graphs. Bounded choice gives transfer
+through level $r$. Failure of finite offers would define the standard
+cut there. Lean bounds unreduced selector sums separately for each
+finite diagram. A second ultraproduct with varying factors proves
+\texttt{cutoff} for arbitrary finite lists of axioms.
 
 \sh{Reproducibility}
 The \href{https://github.com/coharuhi/arithmetic/tree/92e27df1b6ec4d2bab6f9156ffd2bfe32f13534d/lean}{source snapshot \texttt{92e27df}}
@@ -690,16 +679,16 @@ The audited theorems use at most \texttt{propext},
 \section*{Acknowledgments and disclosure}
 We thank Erfan Khaniki for raising Wilkie's implication on
 MathOverflow and Emil Je\v r\'abek for identifying the advice
-obstruction and proposing the route via Buss \cite{Khaniki,Jerabek}.
+obstruction and raising the possibility of adapting Buss's argument
+\cite{Khaniki,Jerabek}.
 
 The author chose the problem and directed the project. An OpenAI model
-developed the arguments presented here, wrote the Lean proofs,
-drafted the manuscript and assisted with the literature search.
-Anthropic Claude and Google Gemini gave feedback on earlier work
-in the broader project.
-The correspondence between the formal statements and the intended
-mathematics, as well as the arguments outside Lean, merits independent
-review.
+developed the arguments, wrote the Lean proofs and manuscript, and
+assisted with the literature search.
+Anthropic Claude gave feedback on the manuscript. Claude and Google
+Gemini also commented on earlier work in the broader project.
+Independent review of the formal statements and the arguments
+outside Lean is welcome.
 
 \clearpage
 \pdfbookmark[1]{References}{references}
@@ -761,7 +750,7 @@ Comments on \cite{Khaniki}, MathOverflow, 2 December 2016.
 \href{https://mathoverflow.net/questions/255296/\#comment631170_255296}{Comment 631170}
 discusses the advice length.
 \href{https://mathoverflow.net/questions/255296/\#comment631171_255296}{Comment 631171}
-suggests adapting Buss's proof.
+discusses the possibility of adapting Buss's proof.
 
 \bibitem{Kaye}
 R.~Kaye.
