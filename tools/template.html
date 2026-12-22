@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Arithmetic · Lean proof browser</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--margin:#f6f7f5;--ink:#172e3b;--muted:#526874;--accent:#006854;--rule:#d8e1de;--code:#f2f6f5;--mark:#e9f7ef;--mono:ui-monospace,"DejaVu Sans Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#151e22;--margin:#10171a;--ink:#e0e8ec;--muted:#a2b5bc;--accent:#6de1bd;--rule:#36484e;--code:#1d2b30;--mark:#183830}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button,input{color:inherit;font:inherit}
+header,aside{background:var(--margin);position:fixed;left:0;width:19rem;border-right:1px solid var(--rule)}
+header{top:0;padding:20px 20px 14px;z-index:3;height:7.8rem;border-bottom:1px solid var(--rule)}
+.brand{font:700 25px Georgia,serif;color:var(--ink)}
+.brand i{font-weight:400;color:var(--accent)}
+input{padding:9px 10px;width:100%;margin-top:14px;background:var(--paper);border:1px solid var(--rule);border-radius:5px;font-size:15px}
+button{display:none;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:5px}
+aside{top:7.8rem;bottom:0;padding:16px 20px 40px;overflow:auto;z-index:2}
+summary{cursor:pointer;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink);padding:5px 0}
+summary:hover{color:var(--accent)}
+ul{list-style:none;padding:0 0 0 13px;margin:6px 0 14px;border-left:1px solid var(--rule)}
+li{font:13px/1.5 var(--mono);margin:7px 0;overflow-wrap:anywhere}
+li a{display:block;color:var(--muted)}
+li a[aria-current]{color:var(--accent);font-weight:bold}
+main{margin-left:19rem;max-width:70rem;padding:36px clamp(22px,5vw,86px) 65vh}
+.meta,.entry{display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.meta,.source{font-size:14px}
+.meta{border-bottom:1px solid var(--rule);padding-bottom:15px;color:var(--muted)}
+.meta a{font-weight:600}
+section{margin-top:36px}
+small{font-size:12px;letter-spacing:1.8px;color:var(--accent);font-weight:700;text-transform:uppercase}
+h2{font:500 clamp(29px,3vw,40px)/1.16 Georgia,serif;margin:6px 0 20px;letter-spacing:-.7px;overflow-wrap:anywhere}
+h2 a,h3 a{color:var(--ink)}
+h3{font:bold 19px/1.35 var(--mono);margin:0;overflow-wrap:anywhere}
+h3 a:hover:after{content:"  #";color:var(--accent)}
+article{padding:24px 0;border-top:1px solid var(--rule);scroll-margin-top:16px}
+article:target{border-top-color:var(--accent);box-shadow:-4px 0 var(--accent);padding-left:16px;background:linear-gradient(to right,var(--mark),var(--paper) 60%)}
+.qual{font:12px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+p{margin:13px 0}
+pre{margin:15px 0 5px;padding:15px 17px;border-radius:6px;background:var(--code);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+code{font:14px/1.65 var(--mono)}
+code a{font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+code a:hover,code a:focus-visible{text-decoration-color:var(--accent)}
+.extra{display:flex;gap:0 24px;flex-wrap:wrap}
+.extra details[open]{width:100%}
+.extra summary{color:var(--accent);font-size:13px;padding:8px 0}
+.extra pre{margin:0}
+#preview{max-width:min(620px,92vw);position:fixed;z-index:4;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 8px 28px #0002;border-radius:6px;max-height:40vh;overflow:hidden;margin:0;font:13px/1.55 var(--mono)}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ header{width:100%;display:flex;gap:14px;align-items:center;padding:10px 16px;height:60px;border-right:none}
+ .brand{font-size:20px}.brand i{display:none}input{min-width:0;margin:0;font-size:16px;padding:6px 8px}
+ button{display:block;padding:6px 10px;font-size:14px}
+ aside{width:min(100%,24rem);top:60px;display:none;box-shadow:10px 14px 20px #0001}
+ aside.visible{display:block}main{margin-left:0;padding:80px 16px 60vh}
+ article,section{scroll-margin-top:72px}pre{padding:12px}code{font-size:13px}
+ .meta{font-size:13px}section{margin-top:24px}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#top"><i>∀</i> Arithmetic</a>
+<input id="search" type="search" placeholder="Find a declaration" aria-label="Find a declaration" autocomplete="off">
+<button id="menu" aria-controls="nav" aria-expanded="false">Index</button></header>
+<aside id="nav" aria-label="Declaration index"><div id="empty" hidden>No matches</div>{{sidebar}}</aside>
+<main id="top">
+<div class="meta"><span>Lean {{toolchain}} · {{total}} declarations · {{audited}} audited</span>
+<a href="{{repo}}/tree/{{rev}}">GitHub · {{short}} ↗</a></div>
+{{sections}}
+</main>
+<pre id="preview" hidden></pre>
+<script>
+const byId=id=>document.getElementById(id);
+const search=byId('search'), nav=byId('nav'), menu=byId('menu'), preview=byId('preview');
+const groups=Array.from(nav.querySelectorAll('details'));
+const entries=new Map(Array.from(nav.querySelectorAll('li'),li=>[li.dataset.name,li]));
+function showNav(show){
+ nav.classList.toggle('visible',show);
+ menu.setAttribute('aria-expanded',String(show));
+}
+function filter(){
+ const q=search.value.toLowerCase().trim();
+ let count=0;
+ for(const [name,li] of entries){
+  li.hidden=!name.toLowerCase().includes(q);
+  if(!li.hidden) count++;
+ }
+ for(const group of groups){
+  group.hidden=!group.querySelector('li:not([hidden])');
+  if(q) group.open=!group.hidden;
+ }
+ byId('empty').hidden=count>0;
+}
+function select(){
+ preview.hidden=true;
+ search.value='';
+ filter();
+ showNav(false);
+ const prev=nav.querySelector('[aria-current]');
+ if(prev) prev.removeAttribute('aria-current');
+ const item=entries.get(decodeURIComponent(location.hash.slice(1)));
+ if(!item) return;
+ item.closest('details').open=true;
+ item.querySelector('a').setAttribute('aria-current','location');
+ const rect=item.getBoundingClientRect();
+ if(rect.top<nav.getBoundingClientRect().top||rect.bottom>innerHeight)
+   nav.scrollTop+=rect.top-innerHeight/2;
+}
+menu.onclick=()=>showNav(!nav.classList.contains('visible'));
+search.onfocus=()=>showNav(true);
+search.oninput=()=>{showNav(true);filter()};
+search.onkeydown=e=>{
+ if(e.key==='Enter'){
+  const hit=nav.querySelector('li:not([hidden]) a');
+  if(hit){search.blur();hit.click()}
+ }
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){search.blur();select()}
+ if(e.key==='/'&&document.activeElement!==search&&!e.ctrlKey&&!e.metaKey){
+  e.preventDefault();search.focus();
+ }
+});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))select()});
+document.querySelector('main').addEventListener('click',()=>showNav(false));
+window.addEventListener('hashchange',select);
+select();
+function peek(e){
+ const link=e.target.closest('code a');
+ if(!link||!matchMedia('(hover:hover)').matches) return;
+ const dest=byId(decodeURIComponent(link.hash.slice(1)));
+ const rect=link.getBoundingClientRect();
+ preview.textContent=dest.querySelector('.sig').textContent;
+ preview.hidden=false;
+ preview.style.left=Math.max(8,Math.min(rect.left,innerWidth-preview.offsetWidth-12))+'px';
+ preview.style.top=(rect.bottom+preview.offsetHeight+12<innerHeight?
+   rect.bottom+8:Math.max(8,rect.top-preview.offsetHeight-8))+'px';
+}
+document.addEventListener('pointerover',peek);
+document.addEventListener('focusin',peek);
+for(const event of ['pointerout','focusout','scroll','resize'])
+ window.addEventListener(event,()=>preview.hidden=true,true);
+</script>
+</body>
+</html>

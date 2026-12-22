@@ -1,0 +1,579 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{153949}
+\definecolor{accent}{HTML}{086358}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Adjacent collapse for bounded induction and the linear-time hierarchy}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Bounded induction and the linear-time hierarchy}
+\fancyhead[R]{\small\color{ink}Working draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\T}{I\Delta_0}
+\newcommand{\IE}{IE_r}
+\newcommand{\LinH}{\mathrm{LinH}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bx}{\bar x}
+\newcommand{\bw}{\bar w}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\sh}[1]{\par\medskip\noindent\textbf{\color{accent}#1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{ink}\LARGE Adjacent collapse for bounded induction\\[4pt]
+and the linear-time hierarchy\par}
+\medskip
+{\small Working draft \enspace / \enspace 22 December 2026}
+\end{center}
+\begin{abstract}
+We give an argument that equality of any two consecutive levels of
+bounded prenex induction implies equality with full bounded induction.
+The proof constructs a substructure in which successful answer tables
+would define the standard cut. A short advice argument then bounds
+quantifier alternations uniformly over all bounded formulas.
+In particular, a finite axiomatization of $I\Delta_0$ would collapse
+the linear-time hierarchy. The unconditional finite axiomatizability
+question remains open in this work. Lean verifies adjacent collapse
+for models and the arithmetic form of the linear-time implication.
+Section~\ref{sec:status} gives the exact scope.
+\end{abstract}
+
+\section{The conditional question}
+Work in $0,1,+,\cdot,\le$ over the usual finite axioms of a discretely
+ordered nonnegative semiring with nonnegative differences. Let $E_r,U_r$
+denote bounded prenex formulas with at most $r$ alternating blocks,
+starting existentially and universally, respectively. Padding by unused
+variables is allowed. A block can have any fixed finite width. Write
+$\IE$ for induction with parameters for $E_r$ formulas, and $\T$ for
+induction with parameters for all bounded formulas. Equality between
+theories means equality of deductive closures.
+
+\begin{theorem}\label{main}
+If $\IE\vdash IE_{r+1}$ for some $r\ge1$, then $\IE=\T$.
+In each model of $\IE$, every bounded predicate is then definable
+by an $E_{r+3}$ formula with the same free variables.
+\end{theorem}
+
+\begin{corollary}\label{wilkie}
+If $\LinH$ does not collapse, then $\T$ is not finitely axiomatizable.
+\end{corollary}
+\begin{proof}
+A finite basis uses only finitely many induction instances in its
+derivation from $\T$. Prenexing them puts all of $\T$ in some $\IE$.
+Apply Theorem~\ref{main} and the standard characterization of $\LinH$
+by bounded formulas on binary inputs \cite[Section 3.2]{K}. We use both
+that these formulas capture the hierarchy and that a fixed block bound
+puts their predicates in a fixed level. A Boolean combination of
+$E_{r+2}$ formulas can be put in $E_{r+3}$ by padding and merging.
+\end{proof}
+The handwritten proof gives two further conclusions. Section 5 gives
+a Boolean combination of $E_{r+2}$ formulas provably equivalent to the
+given formula in $\IE$. Section 6 deduces a finite basis from adjacent
+equality. These strengthenings are separate from the two formal results.
+
+This is the conditional problem posed by Wilkie \cite[Section 1.2,
+problem 5]{CK}. We adapt Buss's advice argument \cite{Buss}, as
+suggested by Je\v r\'abek in comments on Khaniki's question \cite{MO}.
+
+\pg{Why a fixed number of questions matters}
+For the rest of Sections 2--5 fix $r\ge1$ and assume
+$\IE\vdash IE_{r+1}$. A tuple in $[b]^a$ has $a$ entries less than $b$,
+where $[b]=\{0,\ldots,b-1\}$. Tuple lengths, numbers of questions and
+formulas are standard unless specified otherwise. The elements of
+a model, including $b\ge2$, can be nonstandard.
+
+Fix $R(\bx,\bw)$ in $U_r$, with question and answer tuples of fixed
+positive arities. The box bound $b$ may also occur as a public parameter of $R$. Harmless extra coordinates can be added. Other parameters
+on a given box may instead be included as question coordinates. We
+wish to recognize the complement of
+\[
+                        S_b(\bx)\equiv\exists\bw<b\ R(\bx,\bw).
+\]
+Our aim is to use a fixed number of parameters bounded by a polynomial
+in $b$. On binary inputs this costs only linearly many bits. The
+polynomial and all constants may depend on the formula.
+
+\sh{The game}
+Give the solver all $m$ questions in advance. At step $j$ the solver
+has also seen correct answers to questions $0,\ldots,j-1$.
+It offers a fixed finite list of proposed answers to question $j$.
+The solver wins if at least one proposal is correct at its own step.
+The list may depend on the step. The solver cannot see the supplied
+answer to the current question. The guarantee is required for
+\emph{every} full list of correct question--answer pairs.
+
+\sh{The expansion}
+In each model of $\IE$ add functions selecting the least and greatest
+$x\le a$ satisfying an $E_r$ formula with parameters, returning zero
+on the empty set. These are total. For a nonempty set lacking a
+greatest member, the predicate
+\[
+               \exists y\le a\ (x\le y\ \land\ \psi(y))
+\]
+would contain zero, be progressive and fail at $a+1$. For a least
+member reverse the interval, using a bounded existential and $x+y=a$.
+Division with remainder by a positive $d$ follows by maximizing
+$q\le a$ subject to $qd\le a$. Include division, remainder and
+nonnegative difference with zero defaults where needed.
+
+Write $D_{r+1}$ for predicates admitting both $E_{r+1}$ and $U_{r+1}$
+definitions over $\IE$. Each fixed expanded term has a polynomial
+value bound and a $D_{r+1}$ graph. For a single choice function,
+extremality uses Boolean combinations of $E_r$ formulas. For a
+composition, existentially supply all intermediate values with their
+polynomial bounds. Totality and uniqueness allow the same construction
+for the complement by requiring a different final value.
+
+\sh{Closure under blocks}
+Throughout, put bounds in rectangular boxes, using a polynomial
+majorant on legal prefixes and guarding each move. Inclusive outer
+ranges begin at zero and are nonempty. This permits finite conjunction
+and disjunction in each block class by renaming variables and merging
+like blocks, including when a guarded range is empty.
+
+
+\pg{Finite attempts from a generated substructure}
+
+\begin{lemma}\label{games}
+For some $m\ge1$ there are finite lists of expanded tuple terms at
+each $j<m$, in $b,\bx_0,\ldots,\bx_{m-1},\bw_0,\ldots,\bw_{j-1}$,
+such that, writing $G_j$ for the event that at least one proposal is
+in the box and correct, $\IE$ proves on the box
+\[
+           \bigwedge_{j<m}R(\bx_j,\bw_j)
+                      \ \longrightarrow\ \bigvee_{j<m}G_j .       \tag{1}
+\]
+Every $G_j$ belongs to $D_{r+1}$.
+\end{lemma}
+
+\begin{proof}
+The claim about $G_j$ follows from the term graph bounds in Section 2,
+since $R$ belongs to both next-level classes. We prove the existence
+of the lists by contradiction.
+
+\sh{Fixed-length tables}
+Encode a list by the residues of a number modulo
+$q_i=1+(i+1)D$. For any standard $h\ge1$ take $D\ge b$ divisible by
+$h!$. For distinct $k,i<h$, the number
+\[
+                            (i+1)^2 D/(k-i)
+\]
+is an inverse of $q_k$ modulo $q_i$. Indeed $q_k\equiv(k-i)D$ and
+$(i+1)D\equiv-1$ there. Division by $|k-i|$ is exact, and a negative
+inverse $-c$ can be replaced by $(q_i-1)c$. Multiplying $q_k$ times
+its indicated inverse over all $k\ne i$ gives a selector for row $i$.
+Sum the selectors multiplied by the desired entries and reduce modulo
+$\prod_{i<h}q_i$. This gives a table smaller than $(1+hD)^h$.
+These fixed expressions require only arithmetic and division.
+When $D=h!b$, the fixed divisions of $D$ can be cancelled in advance.
+Use one table per coordinate of a tuple.
+
+\sh{The demands}
+In the expanded language name public data
+$p=(b,n,D,H,\bar X)$, including question tables $\bar X$.
+Require $b\ge2$, $D\ge b$ and, for every standard $h\ge1$,
+\[
+                     n>h,\quad h!\mid D,\quad H\ge(1+hD)^h.
+\]
+At every standard $j$ name a correct answer $\bw_j$ in the box to
+the decoded question, also required to be in the box. Demand that
+\emph{no} tuple of expanded terms in $p,\bw_0,\ldots,\bw_{j-1}$
+gives an in-box correct answer to this question. These demands
+range over standard terms in the fixed expansion.
+
+\sh{Finite satisfiability}
+Given finitely many demands choose standard $m$ larger than all the
+indices and lengths mentioned. Substitute $n=m$, $D=m!b$ and
+$H=(1+mD)^m$, using the table terms above for $\bar X$. Each
+forbidden tuple becomes a permissible offer at its row. If the
+lemma fails there is a model of $\IE$ and a list of $m$ correct
+pairs defeating all these offers. Otherwise completeness in the
+definitional expansion gives (1). Thus all the finite demands hold.
+
+\clearpage
+\sh{What the generated substructure sees}
+By compactness there is an expanded model $N$ satisfying every demand.
+Let $K$ be the substructure generated by the public data and all
+entries of the named standard-indexed answers. Two facts about $K$
+are important.
+
+First, $K$ agrees with $N$ on $E_r,U_r$ formulas with parameters in
+$K$. For a true existential block in $N$, choose its entries successively,
+leaving the remaining entries existentially quantified. The least
+witness functions place the tuple in $K$. Agreement on the suffix
+gives the downward direction. Upward agreement follows by transferring
+the witnessing tuple, and duality treats universal blocks. Induction
+on the blocks starts with quantifier-free agreement.
+
+Second, $K\models\IE$. The semiring laws hold by closure, including
+the law of differences. If a progressive $E_r$ predicate true at zero
+failed at $a$ in $K$, take the greatest solution up to $a$ in $N$.
+This element lies in $K$ by closure. Agreement places it strictly
+below $a$, and progress supplies a larger solution, a contradiction.
+By our hypothesis on the theories we have $K\models IE_{r+1}$.
+
+\sh{A predicate that would define the standard cut}
+In $K$ let $\Theta(t)$ assert that $t\le n$ and there exist answer
+tables $\bar W<H$ such that every row $i<t$ gives a question and
+answer in the box satisfying $R$. To see that $\Theta$ is $E_{r+1}$,
+universally quantify the row, the quotients and remainders for
+$\bar X,\bar W$, bounding each quotient and remainder by its respective
+table. Use the division equations and remainder inequalities as
+antecedents. Existence and uniqueness of division make the check exact.
+The leading universal block of $R\in U_r$ merges with these checks.
+
+Every standard $h$ satisfies $\Theta$. At zero use zero tables.
+For $h>0$ the first $h$ answer tuples are in $K$. Construct their
+tables in $K$ with the actual $D,H$ using the selector calculation.
+The congruences, the bounds, and agreement for $R$ certify those rows.
+
+Conversely, suppose $t$ exceeds every standard integer and $\bar W$
+witnesses $\Theta(t)$ in $K$. The coordinates of $\bar W$ are values
+of terms using only finitely many answer generators. Choose standard
+$j$ greater than every index so used, taking $j=0$ if none occur.
+The entries of row $j$ are obtained by remainders, hence by terms
+in the public data and strictly earlier answers. Since $j<t$, these
+terms answer row $j$ correctly in $K$, and therefore in $N$. This
+violates a demand.
+
+In a discretely ordered nonnegative semiring every element below a
+standard numeral is standard, by an external finite induction. Thus
+$\Theta$ defines exactly the standard cut. It contains zero, is
+progressive and omits $n$. This contradicts $K\models IE_{r+1}$.
+\end{proof}
+
+
+\pg{One suffix for every question}
+Take the lists of Lemma~\ref{games}. For $0\le l<m$ let
+$s=(\bx_{l+1},\ldots,\bx_{m-1})$. With these questions fixed, write
+\[
+ P_l(b,s)\ \equiv\
+ \forall(\bx_j,\bw_j)_{j\le l}<b\
+   \left(\bigwedge_{j\le l}R(\bx_j,\bw_j)
+                      \ \longrightarrow\ \bigvee_{j\le l}G_j\right).
+\]
+Questions in the suffix need not have answers. The test $P_l$ is
+$U_{r+1}$, since $\neg R$ is $E_r$ and each $G_j$ admits a $U_{r+1}$
+definition. At $l=m-1$ the suffix is empty and (1) gives $P_l$.
+
+\begin{lemma}\label{advice}
+Choose the least $l$ admitting any suffix $s$ with $P_l(b,s)$, and
+any such $s$. For every $\bx\in[b]^a$, putting $\bx_l=\bx$, we have
+\[
+ \neg S_b(\bx)\ \longleftrightarrow\
+ \exists(\bx_j,\bw_j)_{j<l}<b\
+ \left(\bigwedge_{j<l}R(\bx_j,\bw_j)
+                  \ \land\ \bigwedge_{j\le l}\neg G_j\right).      \tag{2}
+\]
+The right hand side is $E_{r+1}$.
+\end{lemma}
+\begin{proof}
+Suppose $\bx$ has no answer. If $l>0$, then $P_{l-1}(b,(\bx,s))$
+fails by minimality. Take the earlier correct pairs witnessing its
+failure. If $l=0$ take the empty list. The proposal at step $l$
+necessarily fails, giving the certificate in (2).
+
+Conversely, if $\bx$ had a correct answer, append it to the earlier
+pairs in the certificate. No $G_j$ for $j\le l$ changes, because
+none can read the reply at position $l$. This contradicts $P_l(b,s)$.
+The complexity follows from $R\in U_r$ and $G_j\in D_{r+1}$.
+The least index is taken in a fixed standard list, so this is a
+finite case argument in the theory.
+\end{proof}
+
+\sh{The two-question case}
+If some fixed second question $y_*$ makes the first offer correct
+on all yes questions $x$, then $\neg S_b(x)$ is just failure of the
+first offer at $(x,y_*)$. Otherwise for each second question $y$
+there exists a yes question $x$ defeating the first offer. To certify
+a no answer at $y$, give $x$ and its correct answer $w$ and check
+failure of both offers at $(x,y,w)$. The certificate may vary with
+$y$. A single suffix, possibly empty, works on the whole box.
+
+This difference between advice and certificates is essential.
+Only the suffix must be retained for use under another quantifier.
+No list of certificates indexed by the entire box is needed.
+
+\pg{From local representations to a uniform level}
+We give the invariant for the complexity calculation explicitly.
+For each fixed bounded predicate $A(\bx)$ and each $a\ge2$,
+take a finite list of standard tags and fixed tuples of suffix
+variables $s$. All suffix bounds are polynomials in $a$ alone.
+For each tag tuple $\lambda$, there is an $E_{r+1}$ predicate
+$A^*_\lambda(\bx,a,s)$. An advice choice is admissible if at each
+of its finitely many stages $i$ we have
+\[
+ P^i_{\lambda_i}(b_i(a),s_i),\qquad
+ \bigwedge_{j<\lambda_i}
+      \neg\exists s'<b_i(a)\ P^i_j(b_i(a),s').                    \tag{3}
+\]
+Tuple notation in this display allows the arity to depend on the
+tag. All discrete choices can be handled by separate formulas.
+The theory $\IE$ proves existence of admissible choices and, for
+\emph{each} such choice, the simultaneous equivalence
+\[
+            \forall\bx<a\quad
+                   \bigl(A(\bx)\ \longleftrightarrow\
+                    A^*_\lambda(\bx,a,s)\bigr).
+\]
+
+\sh{Induction on formulas}
+Atomic formulas use no advice. For conjunction and disjunction
+concatenate the advice and merge blocks. For $\exists y\le t(\bx)$
+choose a polynomial $a'(a)$ greater than $t(\bx)$ throughout the box
+and at least $a$. Apply the invariant to the inside formula at $a'$,
+then prefix the bounded existential. The same advice works for all $y$.
+
+For negation, fix the old tags. Put the inside representation in
+the form $\exists\bw<b\ R(\bx,a,s,\bw,b)$ with $R\in U_r$,
+inserting the original guards. Choose a polynomial $b=b(a)$
+larger than the old advice, all inputs and all witness bounds for
+those inputs. If $b$ occurs as a parameter in $R$, it is also
+public in the game and held fixed. Treat the old advice as part of
+the question. Lemmas~\ref{games} and~\ref{advice} apply to this
+one relation. Append its tag and suffix with (3), and use (2) as
+the new representation. The new box size is independent of the
+\emph{values} of all previous suffixes. Universal quantification
+follows by negation.
+
+\sh{Induction in the arithmetic theory}
+Given an induction endpoint $c$ and parameters, choose $a$ above all
+of them and fix admissible advice for the entire interval $[0,c]$.
+Induction for the representation up to $c$ gives the desired instance
+for the original predicate. Endpoint induction follows by guarding
+a predicate by $x\le c$ in the ordinary induction axiom. We used
+$IE_{r+1}$ here, available by hypothesis. Thus $\IE=\T$.
+
+
+\clearpage
+\sh{Eliminating advice}
+Take $a=2+\sum x_i$. For each tuple of tags guess the suffixes
+and require all the positive $P$ tests in (3) and $A^*_\lambda$.
+This is $E_{r+2}$. Conjoin, \emph{outside} the existential quantifiers
+for the suffixes, the negative tests in (3). Each is the negation
+of an $E_{r+2}$ predicate. This is legitimate because their boxes
+depend only on $a$ and the tags. Taking the finite disjunction over
+tag tuples gives a Boolean combination of $E_{r+2}$ formulas, hence an
+$E_{r+3}$ formula. This completes the proof of Theorem~\ref{main}.
+The constants in the value bounds may grow from formula to formula.
+
+\section{Why the collapse gives a finite basis}
+\label{sec:finite}
+It remains to pass from the scheme $\IE$ to a finite set. This step
+needs a single induction instance that can simulate the entire
+$E_r$ scheme. Let $J$ be the finite arithmetic base together with
+division with remainder for positive divisors, a consequence of $\IE$.
+
+\begin{lemma}\label{eval}
+There is a single $U_{r+1}$ formula $F_r(x,\bar p)$ such that for every
+$E_r$ formula $\varphi(x,\bar u)$ there are ordinary terms $\bar p_\varphi$
+with
+\[
+ J\vdash x\le c\ \longrightarrow\
+ \bigl(\neg\varphi(x,\bar u)\leftrightarrow
+       F_r(x,\bar p_\varphi(c,\bar u))\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $\neg\varphi$ with $r$ blocks starting universally, using guards
+on a common box $[b]$. For $x\le c$ choose $b$ by term majorization
+from $c,\bar u$, large enough also to contain all free inputs.
+Each block is played by a single table $Y_i\le H$. Read entries by
+remainders as on page 3 and replace every entry at least $b$ by zero.
+Each table therefore determines a legal box move. Every box move can
+be played once the parameters below are chosen.
+
+The open matrix is a straight-line program with constants, input
+reads, $+,\cdot$, comparison, and Boolean gates. Input reads use the
+distinguished $x$, a table of the remaining free inputs, or one of
+the $r$ move tables. Boolean gates use $0,1$. Supply the program
+length and a fixed number of tables giving the instruction and
+operand indices at each row. The instruction set is fixed for $r$.
+Use a separate modulus parameter for these program tables.
+
+For $e=0,1$ let $B_e$ assert that there is a gate table $V\le H$
+with correct rows and final output $e$. Its entries are read without
+clipping. The row check universally quantifies the row and all
+quotients and remainders for its finitely many reads, including
+instruction fields and values at previous gates. For a table $C$
+and index $j$ the guard uses
+\[
+             C=q(1+(j+1)D)+v,\qquad v<1+(j+1)D,\qquad q,v\le C .
+\]
+
+\clearpage
+With these guards the instruction check is a fixed finite case
+split. References in a gate must point backwards. Nested reads use
+the same universal block, putting the equations for all reads in
+the antecedent. The row check at the last instruction also demands
+the specified final value. We require positive program length.
+Consequently $B_e$ is $E_2$.
+
+After the $r$ table moves use $B_1$ if the last move is existential,
+and $\neg B_0$ if it is universal. The first verification block merges
+with that move. This gives one $U_{r+1}$ formula $F_r$.
+
+For the particular standard program, the instruction tables can
+be supplied by numerals. Choose a polynomial $P(c,\bar u)$ dominating
+$b$ and every possible gate value on the box, by induction over
+this fixed program outside $J$. Fix standard $m$ larger than every
+move arity, the number of free parameters and the number of gates.
+Take $D=m!(P+1)$ and $H=(1+mD)^m$. For the free-input table take
+the unreduced selector sum, which is an ordinary term and needs no
+upper guard $H$. For all quantified tables use division to reduce
+the sums, so they are below $H$.
+
+Unroll the standard number of instructions in $J$. The gate
+equations force the unique actual value at each row by the earlier
+rows. Conversely the actual values fit in a gate table by the fixed
+selector calculation. So $B_1$ and $\neg B_0$ agree on all moves
+of this program and express truth of the matrix. Every tuple can
+be played, and every table decodes to a tuple. Induction outside
+$J$ through the $r$ blocks now gives the asserted equivalence.
+There is no uniform assertion here about the evaluation of
+nonstandard programs.
+\end{proof}
+
+\begin{proof}[Finite basis under the hypothesis of Theorem~\ref{main}]
+For each $\varphi\in E_r$ and each proposed endpoint $c$,
+substitute $\bar p_\varphi(c,\bar u)$, holding it fixed throughout
+the interval. Use the single induction axiom for
+\[
+                    x\le c\ \longrightarrow\ \neg F_r(x,\bar p),
+\]
+an $E_{r+1}$ predicate whose induction axiom follows from our hypothesis. Lemma~\ref{eval} gives the
+desired induction up to $c$. Universal generalization yields the
+original induction axiom. Thus the finite set consisting of $J$
+and the displayed guarded induction instance proves $\IE$, and
+all its members are consequences of $\IE$.
+\end{proof}
+
+\sh{A consequence}
+Either $IE_r\subsetneq IE_{r+1}$ at every $r\ge1$, or the first
+equality gives $\T$ and a finite basis. Conversely a finite basis
+forces equality somewhere by the finite-proof argument in
+Corollary~\ref{wilkie}. This equivalence does not assume anything
+about the standard linear-time hierarchy.
+
+
+\pg{Scope of the formal verification}\label{sec:status}
+The companion Lean project proves the following statements in
+\texttt{FiniteBasis.BA.FO}. The file \href{https://github.com/coharuhi/arithmetic/blob/main/lean/FiniteBasis/Statements.lean}{\texttt{Statements.lean}} collects the
+main theorems. The file \texttt{Tests.lean} checks their types separately.
+
+\sh{Adjacent induction levels}
+\texttt{adjacentCollapse} takes a positive integer $r$ and the hypothesis
+that every arithmetic model of $IE_r$ satisfies $IE_{r+1}$. It proves
+that in every arithmetic structure the $IE_r$ scheme and full bounded
+induction are equivalent. A prenex block has variables indexed by
+$\mathrm{Fin}(k)$ for some natural number $k$. The parameter list is
+also finite. The proof of \texttt{finiteParameters} recovers such a list
+even when the ambient interpretation names every element of the model.
+
+\sh{Wilkie's implication}
+\texttt{wilkieEquality} takes the existence of a finite list of first-order
+sentences equivalent to full bounded induction over the arithmetic base.
+Unbounded quantifiers are allowed in those sentences. It proves that
+there is one $d$ such that, for every arity $n$,
+\[
+  \Delta_0(\N^n)=E_d(\N^n).
+\]
+Both sides are classes of relations defined without parameters.
+\texttt{noncollapse} gives the contrapositive already for unary languages.
+The identification with the machine formulation of $\LinH$ uses
+\cite[Section 3.2, p.~21]{K} outside Lean.
+
+\sh{How the formal argument differs}
+The proof works first in one model $M$. A restricted ultrapower
+uses functions with a term bound and an $E_{r+1}$ graph. Bounded
+choice gives transfer through level $r$. The formal proof builds the
+standard cut in this structure from a putative failure of finite
+offers. It bounds unreduced selector sums separately for each finite
+diagram. The advice argument then supplies one representation over
+each interval. In \texttt{collapseAt} the level $r+3$ is uniform, but the
+representing formula may depend on $M$. For the finite-basis direction,
+a second ultraproduct with varying factors proves the required cutoff
+for arbitrary finite lists of axioms.
+
+\sh{Scope}
+These are semantic results. Passing between semantic consequence and
+formal provability uses first-order soundness and completeness outside
+the project. The stronger uniform Boolean combination in Section 5 and
+the finite evaluator in Section~\ref{sec:finite} have handwritten proofs.
+Neither is required for the two Lean conclusions. The proof export was
+also checked by Nanoda. All audited declarations use at most
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\pg{Scope and attribution}
+\sh{What the conclusion bounds}
+The result bounds the number of alternations uniformly over all
+bounded formulas. It permits a formula-dependent number of quantified
+variables in a block and a formula-dependent exponent in a polynomial
+bound. For example, a witness consisting of $k$ entries, each at most
+$x^d$, needs up to $kd$ times the bit length of $x$ plus $O(k)$ bits.
+This fits linear time for fixed $k,d$. Neither constant is uniform
+over the formulas being translated.
+
+A separation for a fixed total number of variables all bounded by
+$x$ therefore cannot be applied merely by counting the blocks in
+our translation. See the discussion of the Wilkie--Woods hierarchy
+in \cite[Section 3.2]{K}. Also, a collapse in the standard model
+alone gives no proof here of collapse over all models of $\T$.
+The conditional corollary uses the direction from the theory to
+the standard model.
+
+\sh{Prior work}
+Buss \cite{Buss} develops the short advice argument in the setting
+of the polynomial hierarchy. Our use of a shortest successful prefix
+with a fixed suffix follows that argument. Je\v r\'abek pointed out
+the cost of quadratic advice and suggested adapting Buss's proof to
+the linear-time problem \cite{MO}. In the present argument the
+parameter $m$ comes from external compactness. One only needs to
+produce tables for standard finite lists of arbitrary entries.
+The contradiction uses the impossibility of defining the standard
+cut by a predicate for which the generated substructure satisfies
+induction.
+
+\sh{Research status and disclosure}
+This working manuscript and the accompanying Lean development were
+prepared with extensive assistance from an OpenAI model, including
+the development of the arguments and the writing of the proofs.
+The interpretations and handwritten proofs require independent review.
+This draft makes no priority
+claim.
+
+\begin{thebibliography}{9}
+\bibitem{Buss} S.~R.~Buss.
+\href{https://mathweb.ucsd.edu/~sbuss/ResearchWeb/collapseBAPH/paper.pdf}
+{Relating the bounded arithmetic and polynomial time hierarchies}.
+Author's manuscript, revised November 1994. See especially Lemmas 2--5.
+
+\bibitem{CK} P.~Clote and J.~Kraj\'i\v cek, editors.
+\href{https://www.karlin.mff.cuni.cz/~krajicek/scan3.pdf}{Open problems}.
+In \emph{Arithmetic, Proof Theory, and Computational Complexity},
+Oxford University Press, 1993. Section 1.2, problem 5.
+
+\bibitem{K} J.~Kraj\'i\v cek.
+\href{https://www.karlin.mff.cuni.cz/~krajicek/kniha.pdf}
+{\emph{Bounded Arithmetic, Propositional Logic, and Complexity Theory}}.
+Cambridge University Press, 1995. Section 3.2.
+
+\bibitem{MO} E.~Khaniki.
+\href{https://mathoverflow.net/questions/255296/}{Collapsing the
+linear time hierarchy and finite axiomatizability of bounded arithmetic}.
+MathOverflow, question 255296, November 2016.
+See the comments of E.~Je\v r\'abek, 2 December 2016.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,44 @@
+import FiniteBasis
+open FiniteBasis
+
+#print axioms Offers.hasMinimal
+#print axioms Offers.certificate
+#print axioms Offers.uniformComplement
+#print axioms Attempts.complementOfChallenges
+#print axioms Queries.repair
+#print axioms Queries.replay
+#print axioms Coding.uniformOfOracle
+#print axioms Generators.tupleSupport
+#print axioms Rows.standardCut
+#print axioms Rows.inductionFails
+#print axioms Selectors.inverse
+#print axioms Selectors.codeCorrect
+#print axioms Selectors.boundedCode
+#print axioms BA.E.pack
+#print axioms BA.IE.tuple
+#print axioms BA.extend
+#print axioms BA.System.Link.outE
+#print axioms BA.System.Link.backE
+#print axioms BA.System.induction
+#print axioms BA.State.cut
+#print axioms BA.Play.extract
+#print axioms BA.Play.cert
+#print axioms BA.translate
+#print axioms BA.adjacentCollapse
+#print axioms BA.globalLevel
+#print axioms BA.FO.fragmentIff
+#print axioms BA.FO.boundedIff
+#print axioms BA.FO.Family.los
+#print axioms BA.FO.cutoff
+#print axioms BA.FO.finiteNext
+#print axioms BA.FO.prenex
+#print axioms BA.FO.collapseAt
+#print axioms BA.FO.finiteParameters
+#print axioms BA.FO.prenexInductionIff
+#print axioms BA.FO.adjacentCollapse
+#print axioms BA.FO.firstLevel
+#print axioms BA.FO.wilkie
+#print axioms BA.FO.wilkieEquality
+#print axioms BA.FO.noncollapse
+#print axioms BA.FO.wilkieContrapositive
+#print axioms BA.FO.natBounded
